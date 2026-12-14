@@ -1,2 +1,29 @@
-# data-science-portfolio
-Hassan Yousef | Interactive retail analytics demo and an MSc robotics case study.
+# Hassan Yousef | Data Science & Analytics
+
+I’m an MSc Data Science graduate from the University of Surrey with an electrical and electronic engineering background. This portfolio covers two kinds of problems I enjoy: turning messy data into useful reporting and connecting ML models to systems that have to work outside a notebook.
+
+| Project | What to look at |
+| --- | --- |
+| [Retail Performance Explorer](index.html) | Runnable Python/SQLite pipeline and an interactive dashboard for sales, orders and distinct customers. A new portfolio demo, using generated data. |
+| [Language-guided robot manipulation](robotics.md) | MSc dissertation case study on connecting vision-language perception and learning from demonstration on a physical Franka Panda. A write-up, not a release of lab code. |
+
+## Run the retail project
+
+```bash
+python scripts/build.py
+python -m unittest discover -s tests -v
+python -m http.server 8000
+```
+
+Open `http://localhost:8000` or open `index.html` directly for the prebuilt demo. Python 3.9+; no third-party packages, database server, API key or real customer data required. The source for the pipeline is in [scripts/build.py](scripts/build.py). Its outputs are [monthly_sales.csv](data/monthly_sales.csv), for spreadsheet review, and the dashboard's local JavaScript data file.
+
+### How the metrics work
+
+- **Sales:** quantities × unit prices, summed in integer pence. The demo has no tax, returns or discounts.
+- **Orders:** counted after collapsing line items to one row per order, so multi-item baskets do not inflate the count.
+- **Customers:** deduplicated across the entire selection. Do not sum customer counts from different rows in the CSV.
+- **Average order value:** selected sales divided by selected orders.
+
+The dashboard answers where sales came from and how they changed over time. It does not infer why they changed. Q4 demand is intentionally higher in the data generator; the demo cannot establish seasonality or business impact. This demo is separate from my MSc group project, which used Python and R to forecast spending and segment customers across 500,000+ transaction rows, and from my BigQuery/Looker Studio coursework dashboard.
+
+The portfolio demo was prepared with AI assistance. The robotics page describes my academic work; no collaborative source code or lab data is included.

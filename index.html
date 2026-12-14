@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hassan Yousef, MSc Data Science. Retail analytics demo and applied machine learning case study.">
+<title>Hassan Yousef | Data Science & Analytics</title><link rel="stylesheet" href="style.css">
+<script defer src="data/retail.js"></script><script defer src="dashboard.js"></script>
+</head><body><main>
+<header class="hero">
+<p class="eyebrow">PORTFOLIO / 01</p>
+<h1>Hassan Yousef</h1>
+<p class="intro">Data science &amp; analytics</p>
+<p>MSc Data Science, University of Surrey. Work across commercial reporting and applied machine learning.</p>
+<nav><a href="#retail">Retail dashboard ↓</a><a href="#robotics">Robotics case study ↓</a></nav>
+</header>
+<section id="retail" aria-labelledby="retail-title">
+<div class="section-head"><div><p class="eyebrow">01 / PYTHON + SQL</p><h2 id="retail-title">Retail Performance Explorer</h2></div><span class="badge">Synthetic data · 2025</span></div>
+<p>Compare sales across regions and channels. The demo rebuilds from generated orders and reconciles totals back to the line items.</p>
+<noscript><p>Turn on JavaScript to explore the dashboard.</p></noscript>
+<div class="filters">
+<label>Region <select id="region"><option value="">All regions</option><option>North</option><option>Midlands</option><option>South</option></select></label>
+<label>Channel <select id="channel"><option value="">All channels</option><option>Online</option><option>Store</option></select></label>
+<label>Period <select id="period"><option value="">Full year</option><option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option></select></label>
+</div>
+<dl class="stats" aria-live="polite"><div><dt>Sales</dt><dd id="sales">—</dd></div><div><dt>Orders</dt><dd id="orders">—</dd></div><div><dt>Unique customers</dt><dd id="customers">—</dd></div><div><dt>Average order</dt><dd id="aov">—</dd></div></dl>
+<div class="chart-card"><h3>Monthly sales</h3><p class="muted" id="insight"></p><ol class="chart" id="chart" aria-label="Monthly sales bar chart"></ol>
+<details><summary>Show monthly values</summary><table><thead><tr><th scope="col">Month</th><th scope="col">Sales</th><th scope="col">Orders</th></tr></thead><tbody id="monthly"></tbody></table></details>
+</div>
+<p class="muted">Sales exclude refunds, tax and discounts. Customer counts are deduplicated across the selection. <a href="data/monthly_sales.csv" download>Download summary CSV</a>.</p>
+</section>
+<section id="robotics" aria-labelledby="robotics-title">
+<p class="eyebrow">02 / APPLIED ML + ROS</p><h2 id="robotics-title">Language-guided robot manipulation</h2>
+<p>For my MSc dissertation I used Python and ROS to connect vision-language perception to learned motion for tabletop grasping and pushing. I tested the integration on a physical Franka Panda.</p>
+<div class="path" aria-label="System stages"><span>Camera + instruction</span><span>Object mask</span><span>Learned trajectory</span><span>Franka Panda</span></div>
+<details><summary>How I debugged the integration</summary><p>After moving to the Franka, the perception and motion systems used different coordinate-frame conventions. I standardised the base frame and used static transforms where needed. I kept the image-and-mask handoff visible so I could distinguish perception problems from motion problems.</p><p>The pilot tested tabletop manipulation with a small set of objects. It did not establish performance on unfamiliar objects or cluttered scenes.</p></details>
+</section>
+<footer>Hassan Yousef <span>Data Science &amp; Analytics</span></footer>
+</main></body></html>
