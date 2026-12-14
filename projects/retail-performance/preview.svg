@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-labelledby="title desc">
+<title id="title">Retail sales by month</title><desc id="desc">Monthly sales rise in October through December; the demo generator intentionally increases Q4 demand.</desc>
+<rect width="800" height="360" rx="18" fill="#f7faff"/>
+<g font-family="system-ui, sans-serif">
+<text x="32" y="45" font-size="26" fill="#122238" text-anchor="start" font-weight="700">Retail sales by month</text>
+<text x="32" y="74" font-size="16" fill="#43576b" text-anchor="start" font-weight="400">All regions and channels · synthetic 2025 transactions</text>
+<line x1="91" y1="282" x2="757" y2="282" stroke="#dce5ef" stroke-width="1" />
+<text x="78" y="287" font-size="14" fill="#43576b" text-anchor="end" font-weight="400">£0k</text>
+<line x1="91" y1="222" x2="757" y2="222" stroke="#dce5ef" stroke-width="1" />
+<text x="78" y="227" font-size="14" fill="#43576b" text-anchor="end" font-weight="400">£15k</text>
+<line x1="91" y1="162" x2="757" y2="162" stroke="#dce5ef" stroke-width="1" />
+<text x="78" y="167" font-size="14" fill="#43576b" text-anchor="end" font-weight="400">£30k</text>
+<line x1="91" y1="102" x2="757" y2="102" stroke="#dce5ef" stroke-width="1" />
+<text x="78" y="107" font-size="14" fill="#43576b" text-anchor="end" font-weight="400">£45k</text>
+<rect x="103" y="139.13" width="32" height="142.87" rx="3" fill="#145bd7"><title>2025-01: £35,718.01</title></rect>
+<text x="119" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">01</text>
+<rect x="158" y="160.67" width="32" height="121.33" rx="3" fill="#145bd7"><title>2025-02: £30,332.83</title></rect>
+<text x="174" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">02</text>
+<rect x="213" y="160.39" width="32" height="121.61" rx="3" fill="#145bd7"><title>2025-03: £30,401.53</title></rect>
+<text x="229" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">03</text>
+<rect x="268" y="161.30" width="32" height="120.70" rx="3" fill="#145bd7"><title>2025-04: £30,173.93</title></rect>
+<text x="284" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">04</text>
+<rect x="323" y="163.26" width="32" height="118.74" rx="3" fill="#145bd7"><title>2025-05: £29,684.25</title></rect>
+<text x="339" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">05</text>
+<rect x="378" y="159.07" width="32" height="122.93" rx="3" fill="#145bd7"><title>2025-06: £30,733.10</title></rect>
+<text x="394" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">06</text>
+<rect x="433" y="142.83" width="32" height="139.17" rx="3" fill="#145bd7"><title>2025-07: £34,791.55</title></rect>
+<text x="449" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">07</text>
+<rect x="488" y="155.69" width="32" height="126.31" rx="3" fill="#145bd7"><title>2025-08: £31,577.88</title></rect>
+<text x="504" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">08</text>
+<rect x="543" y="154.51" width="32" height="127.49" rx="3" fill="#145bd7"><title>2025-09: £31,872.53</title></rect>
+<text x="559" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">09</text>
+<rect x="598" y="118.13" width="32" height="163.87" rx="3" fill="#087f76"><title>2025-10: £40,966.42</title></rect>
+<text x="614" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">10</text>
+<rect x="653" y="124.93" width="32" height="157.07" rx="3" fill="#087f76"><title>2025-11: £39,267.82</title></rect>
+<text x="669" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">11</text>
+<rect x="708" y="121.41" width="32" height="160.59" rx="3" fill="#087f76"><title>2025-12: £40,146.75</title></rect>
+<text x="724" y="308" font-size="14" fill="#43576b" text-anchor="middle" font-weight="400">12</text>
+<text x="32" y="338" font-size="14" fill="#43576b" text-anchor="start" font-weight="400">Months 01–12 · Q4 is intentionally stronger in the simulation.</text>
+</g></svg>

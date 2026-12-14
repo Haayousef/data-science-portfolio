@@ -45,6 +45,7 @@ def main():
         run(path, py, script)
         run(path, py, "-m", "unittest", "-v", test)
     run(sports, py, "preview.py")
+    run(ROOT, py, "scripts/review_charts.py")
     run(sports, "node", "dashboard.test.js")
     run(ROOT, "node", "tests/render.test.js")
 

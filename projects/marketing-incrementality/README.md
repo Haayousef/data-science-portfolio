@@ -4,6 +4,8 @@
 
 **Recommendation:** Don’t scale this campaign at the current cost. The randomly assigned holdout suggests just **0.18× incremental ROAS** (approximate 95% interval **−0.22× to 0.58×**), well below the **2.50×** break-even hurdle at an assumed 40% gross margin. Estimated incremental contribution after media costs is **−£11,120**. The campaign may generate additional revenue, but the interval spans zero; this test does not establish positive lift.
 
+![Attributed and incremental ROAS with the holdout confidence interval and break-even threshold](preview.svg)
+
 ## Design
 
 - 12,000 synthetic eligible users receive a random fixed 50:50 assignment. Analyze all assigned users, including nonbuyers and any users who did not see an ad.
@@ -11,6 +13,10 @@
 - Incremental revenue is the treatment minus holdout mean revenue per user, multiplied by treatment group size. Incremental ROAS divides that estimate by £12,000 of media spend.
 - The approximate 95% interval uses the two independent sample variances and treats observed campaign spend as fixed. The margin is a planning assumption; the calculation excludes fixed costs and long-term effects.
 - Before applying this to real spend, check assignment leakage, feed completeness, exposure spillovers and seasonality; pre-register conversion windows and power a repeat test for a commercially relevant effect.
+
+## What I would check before the next test
+
+The point estimate is far below break-even, but a decision to stop or redesign would still depend on confirming that the attribution window, revenue feed and holdout assignment are reliable. Track incremental contribution as the decision metric, and use attribution to diagnose which touchpoints received credit.
 
 ## Reproduce
 

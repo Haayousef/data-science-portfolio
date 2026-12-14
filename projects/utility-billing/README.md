@@ -26,3 +26,15 @@ Start with the [case-study page](index.html) or [analyst exceptions CSV](data/re
 ## What the analyst should do
 
 Five of eight account-months need review: three source-data exceptions and two amount exceptions. Before releasing charges, resolve UNIT-D's double invoice and recover the missing source records for UNIT-E and UNIT-H. Separately, the two comparable exceptions differ by **£231 gross** (£181 above expected plus £50 below); showing only the £131 net difference would conceal the smaller issue. These differences are triage indicators, not confirmed savings.
+
+## Example exceptions
+
+| Account | Observation | First check |
+| --- | --- | --- |
+| UNIT-D | Two invoices; amount comparison withheld | Confirm whether one is a correction or the same charge was posted twice. |
+| UNIT-E | Meter record but no invoice | Check whether the invoice is missing from the export or was never raised. |
+| UNIT-H | Invoice but no meter record | Retrieve or verify the missing reading before comparing amounts. |
+| UNIT-B | £181 above expected | Compare the invoice tariff and billed consumption with the meter rollup. |
+| UNIT-C | £50 below expected | Check for an incorrect tariff or a missing charge component. |
+
+The [reconciliation code](reconcile.py) keeps ambiguous source records out of amount comparisons. [Tests](test_reconcile.py) cover the matching logic and the strict greater-than-£1 tolerance.
