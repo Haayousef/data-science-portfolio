@@ -6,6 +6,12 @@
 
 ![Attributed and incremental ROAS with the holdout confidence interval and break-even threshold](preview.svg)
 
+## A four-customer check
+
+A small [test case](test_analyze.py) makes the difference easier to see. The two people in the ads group spent £30 and £10; the two in the holdout spent £10 each. The attribution rule credits the £30 purchase. With £10 of ad spend, that gives **3× attributed ROAS**. The ads group brought in £20 more than the equally sized holdout group, so the incremental return is **2×**. At 40% margin, that £20 is worth £8 before media costs and **−£2** after paying for the ads.
+
+That’s the check I’d show a budget owner first: attributed revenue can look profitable while the extra revenue fails to cover the campaign.
+
 ## Design
 
 - 12,000 synthetic eligible users receive a random fixed 50:50 assignment. Analyze all assigned users, including nonbuyers and any users who did not see an ad.

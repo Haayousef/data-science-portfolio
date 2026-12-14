@@ -21,7 +21,13 @@
 | Distinct customers | Union the customer IDs across all matching month, channel and region buckets. |
 | Average order value | Selected sales divided by selected orders. |
 
-The [Python/SQLite pipeline](../../scripts/build.py) generates line items, creates order-level aggregates and exports monthly reporting data. The [browser code](../../dashboard.js) uses those outputs instead of recomputing the line-level rollups. [Tests](../../tests) cover the order and customer counts and the dashboard filter logic.
+The [Python/SQLite pipeline](../../scripts/build.py) rolls line items up to one row per order before it builds the monthly export. The [browser code](../../dashboard.js) then combines the relevant monthly groups when a filter changes.
+
+### One basket, two lines
+
+Start with a basket containing two £3 items on one line and a £4 item on the other. The [SQL test](../../tests/test_build.py) expects one £10 order. Counting the two line rows as orders would make the reported basket value £5 even though total sales would still look right.
+
+The same kind of mistake can slip into a customer KPI. One person might shop online in January and in store in February. Each segment correctly counts them once, but the combined view should also count them once. The dashboard keeps customer IDs in the demo data so it can do that after a filter changes. For real customer data, I’d keep those identifiers server-side.
 
 ## Run locally
 

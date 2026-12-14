@@ -23,6 +23,12 @@ Start with the [case-study page](index.html) or [analyst exceptions CSV](data/re
 - **Priority 2:** Compare one invoice against one meter-derived charge. Flag differences strictly larger than £1 in either direction. This is an illustrative policy, not a statutory threshold.
 - Blank variance means **not comparable**, not £0. Tax, credits, estimated readings, tariff changes and mixed billing periods are out of scope.
 
+## Why UNIT-D stays out of the variance total
+
+The meter calculation gives **£300.50**. Two invoice records total **£601.00**. Treating that as a confirmed overcharge would add £300.50 to the variance before anyone checked whether the second invoice was a correction or a duplicate. The report keeps the account in the queue but leaves its variance blank. I’d reconcile the two records with the ledger before comparing amounts.
+
+There’s also a deliberate boundary case: UNIT-G is exactly **£1.00** above expected and passes, because the rule says *more than* £1. The [tests](test_reconcile.py) check both cases.
+
 ## What the analyst should do
 
 Five of eight account-months need review: three source-data exceptions and two amount exceptions. Before releasing charges, resolve UNIT-D's double invoice and recover the missing source records for UNIT-E and UNIT-H. Separately, the two comparable exceptions differ by **£231 gross** (£181 above expected plus £50 below); showing only the £131 net difference would conceal the smaller issue. These differences are triage indicators, not confirmed savings.

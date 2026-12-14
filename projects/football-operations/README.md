@@ -13,6 +13,12 @@ This is a portfolio demo using fictional teams, dates and scores. The browser da
 - The review queue ranks short turnarounds by shorter gap first, then a higher count of fixtures in the preceding 14 days. Reviewing these fixtures first gives an operations team a concrete place to start; it is not a recommendation about individual player selection.
 - The dashboard supports club and venue filters. Filtered rows retain their full-schedule rest history, so toggling Away never counts only the previous away match.
 
+## Why I calculate turnaround before filtering
+
+Suppose a club plays away on 12 August, at home on 15 August, then away on 16 August. In an away-only view, the last gap can look like **four days** if the home match is dropped too early. The players actually had **one calendar day** between their last two fixtures. The [SQL](analysis.sql) calculates the prior fixture on the club’s full schedule; the venue filter only decides which rows to show.
+
+The [schedule test](test_build.py) uses that exact sequence. It also checks that the 16 August row counts the two preceding matches in the 14-day window, not the current match, and that the first match has no previous-rest value rather than zero.
+
 ## Run and review
 
 From this directory, using Python 3.9+ and optional Node.js for the JavaScript test:
