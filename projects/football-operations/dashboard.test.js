@@ -1,0 +1,15 @@
+const assert = require("node:assert/strict");
+const {summarize} = require("./dashboard");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const context = vm.createContext({});
+const rows = vm.runInContext(fs.readFileSync("data/dashboard-data.js","utf8") + "\nFIXTURES;",context);
+let a = summarize(rows);
+assert.equal(a.played,112);
+assert.equal(a.short,24);
+assert.equal(a.rate,24/104);
+assert.equal(summarize(rows,"Alder City","Home").played,7);
+assert.equal(summarize(rows,"Alder City","Away").played,7);
+assert.equal(summarize(rows,"Not a club","").ppm,null);
+assert.equal(summarize([{team:"A",venue:"Home",points:1,rest_days:null}]).rate,null);
+console.log("Verified totals, filters, and missing-rest handling.");

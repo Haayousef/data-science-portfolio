@@ -1,0 +1,26 @@
+// Create each measure separately on Team Fixtures in Power BI Desktop.
+Team Matches = COUNTROWS ( 'Team Fixtures' )
+
+Fixtures With Prior Match =
+    COUNTROWS ( FILTER ( 'Team Fixtures', NOT ISBLANK ( 'Team Fixtures'[rest_days] ) ) )
+
+Short Turnarounds =
+    COALESCE (
+        COUNTROWS (
+            FILTER ( 'Team Fixtures',
+                NOT ISBLANK ( 'Team Fixtures'[rest_days] )
+                && 'Team Fixtures'[rest_days] <= 3
+            )
+        ),
+        0
+    )
+
+Short Turnaround Rate =
+    DIVIDE ( [Short Turnarounds], [Fixtures With Prior Match] )
+
+Points per Team Fixture =
+    DIVIDE ( SUM ( 'Team Fixtures'[points] ), [Team Matches] )
+
+Max Prior 14-Day Fixtures = MAX ( 'Team Fixtures'[prior_14] )
+
+Goals For = SUM ( 'Team Fixtures'[goals_for] )

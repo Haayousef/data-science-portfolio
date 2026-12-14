@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="title desc">
+<title id="title">Short turnarounds by fictional club</title>
+<desc id="desc">Counts of games following an interval of three or fewer calendar days.</desc>
+<rect width="680" height="340" rx="18" fill="#142a25"/>
+<g font-family="system-ui,sans-serif">
+<text x="30" y="43" fill="#fff" font-size="26" font-weight="700">Football Fixture Load</text>
+<text x="30" y="70" fill="#c3efa2" font-size="15">24 of 104 had short rest · 23.1% · Synthetic data</text>
+<text x="30" y="115" fill="#fff" font-size="14">Alder City</text>
+<rect x="180" y="103" width="360" height="15" rx="5" fill="#a6dd75"/>
+<text x="550" y="115" fill="#fff" font-size="14">4</text>
+<text x="30" y="143" fill="#fff" font-size="14">Cedar Rovers</text>
+<rect x="180" y="131" width="360" height="15" rx="5" fill="#a6dd75"/>
+<text x="550" y="143" fill="#fff" font-size="14">4</text>
+<text x="30" y="171" fill="#fff" font-size="14">Bramble United</text>
+<rect x="180" y="159" width="270" height="15" rx="5" fill="#a6dd75"/>
+<text x="460" y="171" fill="#fff" font-size="14">3</text>
+<text x="30" y="199" fill="#fff" font-size="14">Dale Athletic</text>
+<rect x="180" y="187" width="270" height="15" rx="5" fill="#a6dd75"/>
+<text x="460" y="199" fill="#fff" font-size="14">3</text>
+<text x="30" y="227" fill="#fff" font-size="14">Elm Town</text>
+<rect x="180" y="215" width="270" height="15" rx="5" fill="#a6dd75"/>
+<text x="460" y="227" fill="#fff" font-size="14">3</text>
+<text x="30" y="255" fill="#fff" font-size="14">Fen Albion</text>
+<rect x="180" y="243" width="270" height="15" rx="5" fill="#a6dd75"/>
+<text x="460" y="255" fill="#fff" font-size="14">3</text>
+<text x="30" y="283" fill="#fff" font-size="14">Harbour FC</text>
+<rect x="180" y="271" width="180" height="15" rx="5" fill="#a6dd75"/>
+<text x="370" y="283" fill="#fff" font-size="14">2</text>
+<text x="30" y="311" fill="#fff" font-size="14">Vale Wanderers</text>
+<rect x="180" y="299" width="180" height="15" rx="5" fill="#a6dd75"/>
+<text x="370" y="311" fill="#fff" font-size="14">2</text>
+</g></svg>

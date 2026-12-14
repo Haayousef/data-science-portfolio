@@ -4,6 +4,7 @@ I’m an MSc Data Science graduate from the University of Surrey with an electri
 
 | Project | What to look at |
 | --- | --- |
+| [Football Fixture Load & Team Performance](projects/football-operations/README.md) | Sports operations dashboard with SQL schedule metrics, tested browser filters and a Power BI build kit. |
 | [Utility Billing Reconciliation](projects/utility-billing/README.md) | Synthetic operations case study: reconcile meter readings, rates and bills and prioritise exceptions. |
 | [Marketing Incrementality](projects/marketing-incrementality/README.md) | Synthetic commercial measurement case study: compare attributed revenue with incremental impact and make a budget recommendation. |
 | [Retail Performance Explorer](index.html) | Runnable Python/SQLite pipeline and an interactive dashboard for sales, orders and distinct customers. A new portfolio demo, using generated data. |

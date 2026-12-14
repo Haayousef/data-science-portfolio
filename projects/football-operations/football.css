@@ -1,0 +1,2 @@
+.football{background:#142a25;border-color:#a6dd75}.football .eyebrow,.football a{color:#c3efa2}
+.rank{list-style:none;margin:.9rem 0 0;padding:0}.rank li{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(2rem,1.2fr) 1.3rem;align-items:center;gap:.5rem;margin:.45rem 0;font-size:.85rem}.rank .fill{height:.65rem;display:block;background:#167867;border-radius:8px}.rank .track{background:#e2ece9;border-radius:8px;height:.65rem}.table-wrap{overflow:auto}.table-wrap td,.table-wrap th{font-size:.82rem}.meta{display:block;color:var(--muted);font-size:.75rem}

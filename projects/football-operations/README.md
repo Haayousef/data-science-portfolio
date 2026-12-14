@@ -1,0 +1,41 @@
+# Football Fixture Load & Team Performance
+
+**Decision:** Which fixtures should football operations review before finalising travel and recovery plans?
+
+This is an AI-assisted portfolio demo using fictional teams, dates and scores. The browser dashboard is a working reference implementation. The Power BI folder contains reusable Power Query and DAX source, not a hosted or Desktop-tested PBIX file.
+
+![Chart of simulated short turnarounds by club](preview.svg)
+
+## What to look at
+
+- **56 matches / 112 team-matches** in an eight-team home-and-away schedule.
+- **24 of 104** team-matches with a known prior fixture had a turnaround of three days or less (**23.1%**). Eight opening appearances are excluded from the denominator.
+- The review queue ranks short turnarounds by shorter gap first, then a higher count of fixtures in the preceding 14 days. Reviewing these fixtures first gives an operations team a concrete place to start; it is not a recommendation about individual player selection.
+- The dashboard supports club and venue filters. Filtered rows retain their full-schedule rest history, so toggling Away never counts only the previous away match.
+
+## Run and review
+
+From this directory, using Python 3.9+ and optional Node.js for the JavaScript test:
+
+```bash
+python build.py
+python preview.py
+python -m unittest -v test_build
+node dashboard.test.js
+```
+
+Open `index.html` in a browser. The generated data, HTML and JS are committed, so rebuilding isn't required to use it. [Raw fixtures](data/fixtures.csv) have one row per match. [The team-fixture mart](data/team_fixtures.csv) has two rows per match. [The SQL](analysis.sql) uses `LAG` for rest and counts dates in **[match date − 14, match date)**; it never uses future matches. Dates are calendar dates, so three days does **not** mean exactly 72 hours.
+
+## Rebuild the dashboard in Power BI Desktop
+
+1. Open a new report, choose **Transform data**, and create a **Text** parameter named `TeamFixturesCsvPath` containing the full local path to `data/team_fixtures.csv`.
+2. Create a blank query, paste [the Power Query source](power-bi/query.pq) into Advanced Editor, and rename the query **Team Fixtures**. Apply changes.
+3. Use **New measure** once for each expression in [measures.dax](power-bi/measures.dax). Format **Short Turnaround Rate** as a percentage.
+4. Create a club slicer (`team`) and venue slicer (`venue`), and cards for **Team Matches**, **Short Turnarounds**, **Short Turnaround Rate**, and **Points per Team Fixture**. Add a clustered bar chart with `team` and **Short Turnarounds**. Add an exception table with `team`, `opponent`, `match_date`, `rest_days`, `prior_14`; use categorical columns or “Don't summarize” and filter to nonblank `rest_days` ≤ 3.
+5. Reconcile the default cards to **112**, **24**, and **23.1%**. Alder City should show **7** home matches and **7** away matches. These are expected checks verified in the browser/SQL version, not a claim of having run Power BI Desktop.
+
+See [Microsoft’s Power Query parameter guide](https://learn.microsoft.com/power-query/power-query-query-parameters) for the parameter workflow.
+
+## Limitations
+
+The schedule doesn't include travel distance, player minutes or other competitions. Home and away observations of one fixture are related, so the team rows should not be treated as independent experimental observations. Results are deliberately synthetic and not caused by workload; points per match is descriptive. With real kickoff timestamps, I'd calculate turnaround in hours and bring in cup matches, travel and minutes played before using the results for planning.
