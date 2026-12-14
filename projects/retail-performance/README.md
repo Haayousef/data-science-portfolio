@@ -35,4 +35,4 @@ python -m http.server 8000
 
 Open `http://localhost:8000/#retail`. [View the HTML source on GitHub](../../index.html). If you use the committed demo data, no rebuild is needed.
 
-This AI-assisted reporting demo is separate from the MSc group project on spending forecasts and segmentation and from the MSc BigQuery/Looker Studio work.
+This reporting demo is separate from the MSc group project on spending forecasts and segmentation and from the MSc BigQuery/Looker Studio work.

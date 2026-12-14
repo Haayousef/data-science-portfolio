@@ -2,7 +2,7 @@
 
 **Business question:** Which electricity charges should a billing analyst review before releasing this month's occupier recharge file?
 
-This AI-assisted portfolio simulation uses entirely fictional data. It is not work for a utility company or evidence of recovered revenue.
+This portfolio simulation uses entirely fictional data. It is not work for a utility company or evidence of recovered revenue.
 
 ## Reproduce the analysis
 

@@ -25,4 +25,4 @@ python analyze.py
 python -m unittest -v test_analyze
 ```
 
-Python standard library only. Running the script regenerates the ignored 12,000-row `users.csv` and the tracked `results.json`. The tracked `users_sample.csv` shows the schema. Open `index.html` for the stakeholder view. Source code and wording were developed with AI assistance for a synthetic portfolio exercise. No employer, client, or platform data was used.
+Python standard library only. Running the script regenerates the ignored 12,000-row `users.csv` and the tracked `results.json`. The tracked `users_sample.csv` shows the schema. Open `index.html` for the stakeholder view. No employer, client, or platform data was used.

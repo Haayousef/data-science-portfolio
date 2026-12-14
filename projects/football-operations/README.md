@@ -2,7 +2,7 @@
 
 **Decision:** Which fixtures should football operations review before finalising travel and recovery plans?
 
-This is an AI-assisted portfolio demo using fictional teams, dates and scores. The browser dashboard is a working reference implementation. The Power BI folder contains an editable Power BI project with reusable Power Query and DAX source. It is not a hosted report or a tested PBIX.
+This is a portfolio demo using fictional teams, dates and scores. The browser dashboard is a working reference implementation. The Power BI folder contains an editable Power BI project with reusable Power Query and DAX source. It is not a hosted report or a tested PBIX.
 
 ![Chart of simulated short turnarounds by club](preview.svg)
 

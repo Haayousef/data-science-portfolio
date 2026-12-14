@@ -12,7 +12,7 @@ MSc Data Science, University of Surrey. I’m interested in junior roles in data
 | Sports analytics | [Football Fixture Load](projects/football-operations/README.md) | SQL flags **24 short turnarounds** in a simulated league. Includes a chart, a review queue and an editable Power BI project. |
 | Operations and data quality | [Utility Billing Reconciliation](projects/utility-billing/README.md) | Recalculates charges and separates **three source-data problems** from **two amount exceptions** in a synthetic billing run. Includes an exception queue. |
 
-The four analytics demos use synthetic data and were prepared with AI assistance. The robotics write-up describes my MSc work and does not include lab code or data. The retail demo is separate from my MSc Python/R group project, which used **500,000+ transaction rows** for customer spending forecasts and segmentation.
+The four analytics demos use synthetic data. The robotics write-up describes my MSc work and does not include lab code or data. The retail demo is separate from my MSc Python/R group project, which used **500,000+ transaction rows** for customer spending forecasts and segmentation.
 
 ### Run the retail project
 
