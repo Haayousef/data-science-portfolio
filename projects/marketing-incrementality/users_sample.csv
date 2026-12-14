@@ -1,0 +1,13 @@
+user_id,arm,sales_pence,attributed_pence,spend_pence
+1,holdout,0,0,0
+2,holdout,0,0,0
+3,ads,0,0,200
+4,ads,0,0,200
+5,holdout,0,0,0
+6,ads,0,0,200
+7,ads,0,0,200
+8,holdout,0,0,0
+9,ads,0,0,200
+10,ads,0,0,200
+11,ads,0,0,200
+12,holdout,0,0,0

@@ -1,0 +1,16 @@
+{
+  "ads_users": 6000,
+  "holdout_users": 6000,
+  "spend_gbp": 12000.0,
+  "ads_revenue_per_user": 6.285166666666667,
+  "holdout_revenue_per_user": 5.918666666666667,
+  "attributed_roas": 2.609,
+  "incremental_revenue_gbp": 2199.000000000002,
+  "incremental_roas": 0.18325000000000016,
+  "incremental_roas_ci95": [
+    -0.21716948914577172,
+    0.583669489145772
+  ],
+  "break_even_roas": 2.5,
+  "incremental_contribution_gbp": -11120.4
+}

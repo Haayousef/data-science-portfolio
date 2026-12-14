@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utility Billing Reconciliation | Hassan Yousef</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body><main>
+<header class="hero">
+<p class="eyebrow">BUSINESS ANALYTICS / PYTHON + SQL</p>
+<h1>Utility Billing Reconciliation</h1>
+<p>Which occupier electricity charges need checking before the monthly billing run?</p>
+<nav><a href="../../index.html">← Portfolio</a><a href="data/reconciliation.csv" download>Download reconciliation CSV</a></nav>
+</header>
+<section aria-labelledby="summary">
+<div class="section-head"><h2 id="summary">January 2025 review</h2><span class="badge">Simulated data</span></div>
+<p>A charge is calculated from the meter reading and tariff, then compared with invoiced amounts. Records that are missing one side of the comparison are kept and flagged.</p>
+<dl class="stats"><div><dt>Accounts reviewed</dt><dd>8</dd></div><div><dt>Need review</dt><dd>5</dd></div><div><dt>Data issues</dt><dd>3</dd></div><div><dt>Gross flagged variance</dt><dd>£231</dd></div></dl>
+<div class="chart-card"><h3>Exception queue</h3>
+<table>
+<thead><tr><th scope="col">Account</th><th scope="col">Exception</th><th scope="col">Variance</th></tr></thead>
+<tbody>
+<tr><th scope="row">UNIT-D</th><td>Multiple invoices</td><td>—</td></tr>
+<tr><th scope="row">UNIT-E</th><td>Missing invoice</td><td>—</td></tr>
+<tr><th scope="row">UNIT-H</th><td>Missing meter record</td><td>—</td></tr>
+<tr><th scope="row">UNIT-B</th><td>Billed above expected</td><td>+£181</td></tr>
+<tr><th scope="row">UNIT-C</th><td>Billed below expected</td><td>−£50</td></tr>
+</tbody></table>
+<p class="muted">Variance is billed minus expected. A dash means the records cannot be compared. Gross variance is the sum of the absolute differences for comparable exceptions.</p>
+</div></section>
+<section aria-labelledby="decision">
+<h2 id="decision">What I’d do before release</h2>
+<p>First, check whether UNIT-D’s second bill is a duplicate and retrieve the missing records for UNIT-E and UNIT-H. Then review the tariff, billing period and reading for UNIT-B and UNIT-C. Don’t net the two differences before investigating them: a £131 net total hides the £50 underbilling flag.</p>
+<details><summary>How the analysis works</summary>
+<p>Python loads two CSVs into SQLite. SQL calculates expected charges in integer pence and groups invoices by account and month before joining the two sources. Differences over £1 enter the amount review queue; data-quality issues are checked first.</p>
+<p>Real billing would also need rules for credits, tax, estimated readings and mid-period tariff changes.</p>
+</details></section>
+<footer>Hassan Yousef <span>AI-assisted portfolio simulation • no real billing data</span></footer>
+</main></body></html>

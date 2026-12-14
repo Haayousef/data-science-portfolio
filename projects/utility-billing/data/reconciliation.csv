@@ -1,0 +1,9 @@
+account,period,expected_pence,billed_pence,invoice_count,variance_pence,status,priority
+UNIT-D,2025-01,30050,60100,2,,Review multiple invoices,P1: Data review
+UNIT-E,2025-01,18050,,0,,Missing invoice,P1: Data review
+UNIT-H,2025-01,,17800,1,,Missing meter record,P1: Data review
+UNIT-B,2025-01,54050,72150,1,18100,Billed above expected,P2: Amount review
+UNIT-C,2025-01,22850,17850,1,-5000,Billed below expected,P2: Amount review
+UNIT-G,2025-01,22370,22470,1,100,Within tolerance,Pass
+UNIT-F,2025-01,16250,16251,1,1,Within tolerance,Pass
+UNIT-A,2025-01,43250,43250,1,0,Within tolerance,Pass
