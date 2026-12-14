@@ -10,6 +10,16 @@ I’m an MSc Data Science graduate from the University of Surrey with an electri
 | [Retail Performance Explorer](index.html) | Runnable Python/SQLite pipeline and an interactive dashboard for sales, orders and distinct customers. A new portfolio demo, using generated data. |
 | [Language-guided robot manipulation](robotics.md) | MSc dissertation case study on connecting vision-language perception and learning from demonstration on a physical Franka Panda. A write-up, not a release of lab code. |
 
+## What is ready to review?
+
+The four analytics demos include source code, synthetic data, results, tests and a browser page. The robotics project is a dissertation case study, not a runnable robot package. The football project includes Power BI build files, but no verified Power BI Desktop report or hosted Power BI demo.
+
+To view the dashboard pages, download or clone this repository and open `index.html`. GitHub renders the Markdown case studies here but shows HTML files as source.
+
+## Check the analytics demos
+
+Run `python scripts/check.py` from the repository root with Python 3.9+ and Node.js. It rebuilds and tests the four analytics demos, then checks internal HTML links and sample headline values against generated data.
+
 ## Run the retail project
 
 ```bash

@@ -51,9 +51,9 @@ def write_outputs():
     source = fixtures()
     rows = mart(source)
     with (directory / "fixtures.csv").open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([("fixture_id","match_date","home_team","away_team","home_goals","away_goals"), *source])
+        csv.writer(f, lineterminator="\n").writerows([("fixture_id","match_date","home_team","away_team","home_goals","away_goals"), *source])
     with (directory / "team_fixtures.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (directory / "dashboard-data.js").write_text(

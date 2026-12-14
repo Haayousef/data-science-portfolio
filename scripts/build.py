@@ -79,7 +79,7 @@ if __name__ == "__main__":
         "const RETAIL = " + json.dumps(rows, separators=(",", ":")) + ";\n", encoding="utf-8"
     )
     with (ROOT / "data" / "monthly_sales.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(("month", "region", "channel", "sales_pence", "orders", "distinct_customers"))
         writer.writerows([*r[:5], len(r[5])] for r in rows)
     print(f"Built {len(rows)} monthly segments from {sum(r[4] for r in rows):,} synthetic orders.")
