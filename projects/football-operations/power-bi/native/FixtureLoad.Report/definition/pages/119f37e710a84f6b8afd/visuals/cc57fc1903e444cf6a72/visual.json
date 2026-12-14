@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "cc57fc1903e444cf6a72",
+  "position": {
+    "x": 24,
+    "y": 318,
+    "width": 484,
+    "height": 338,
+    "z": 500,
+    "tabOrder": 500
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Club"
+                }
+              },
+              "queryRef": "Team Fixtures.Club",
+              "nativeQueryRef": "Club",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Short Turnarounds"
+                }
+              },
+              "queryRef": "Team Fixtures.Short Turnarounds",
+              "nativeQueryRef": "Short Turnarounds"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Short turnarounds by club'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

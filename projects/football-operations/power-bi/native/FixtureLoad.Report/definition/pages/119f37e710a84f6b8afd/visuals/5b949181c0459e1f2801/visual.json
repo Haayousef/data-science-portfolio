@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "5b949181c0459e1f2801",
+  "position": {
+    "x": 574,
+    "y": 98,
+    "width": 658,
+    "height": 68,
+    "z": 350,
+    "tabOrder": 350
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Start with club or venue. A short turnaround is three calendar days or fewer.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#162C31"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

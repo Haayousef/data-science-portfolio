@@ -4,7 +4,7 @@ I’m an MSc Data Science graduate from the University of Surrey with an electri
 
 | Project | What to look at |
 | --- | --- |
-| [Football Fixture Load & Team Performance](projects/football-operations/README.md) | Sports operations dashboard with SQL schedule metrics, tested browser filters and a Power BI build kit. |
+| [Football Fixture Load & Team Performance](projects/football-operations/README.md) | Sports operations dashboard with SQL schedule metrics, tested browser filters and an editable Power BI project. |
 | [Utility Billing Reconciliation](projects/utility-billing/README.md) | Synthetic operations case study: reconcile meter readings, rates and bills and prioritise exceptions. |
 | [Marketing Incrementality](projects/marketing-incrementality/README.md) | Synthetic commercial measurement case study: compare attributed revenue with incremental impact and make a budget recommendation. |
 | [Retail Performance Explorer](index.html) | Runnable Python/SQLite pipeline and an interactive dashboard for sales, orders and distinct customers. A new portfolio demo, using generated data. |
@@ -12,7 +12,7 @@ I’m an MSc Data Science graduate from the University of Surrey with an electri
 
 ## What is ready to review?
 
-The four analytics demos include source code, synthetic data, results, tests and a browser page. The robotics project is a dissertation case study, not a runnable robot package. The football project includes Power BI build files, but no verified Power BI Desktop report or hosted Power BI demo.
+The four analytics demos include source code, synthetic data, results, tests and a browser page. The robotics project is a dissertation case study, not a runnable robot package. The football project includes an editable Power BI project with a written report definition and embedded data. The files pass Microsoft’s validator, but a Windows Desktop open and refresh have not been verified. No Power BI Service demo is hosted.
 
 To view the dashboard pages, download or clone this repository and open `index.html`. GitHub renders the Markdown case studies here but shows HTML files as source.
 

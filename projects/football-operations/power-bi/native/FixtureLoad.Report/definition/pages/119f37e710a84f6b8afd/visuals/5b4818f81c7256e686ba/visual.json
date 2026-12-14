@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "5b4818f81c7256e686ba",
+  "position": {
+    "x": 524,
+    "y": 318,
+    "width": 732,
+    "height": 338,
+    "z": 600,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Match Date"
+                }
+              },
+              "queryRef": "Team Fixtures.Match Date",
+              "nativeQueryRef": "Match Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Club"
+                }
+              },
+              "queryRef": "Team Fixtures.Club",
+              "nativeQueryRef": "Club"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Opponent"
+                }
+              },
+              "queryRef": "Team Fixtures.Opponent",
+              "nativeQueryRef": "Opponent"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Venue"
+                }
+              },
+              "queryRef": "Team Fixtures.Venue",
+              "nativeQueryRef": "Venue"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Rest Days"
+                }
+              },
+              "queryRef": "Team Fixtures.Rest Days",
+              "nativeQueryRef": "Rest Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Prior 14 Days"
+                }
+              },
+              "queryRef": "Team Fixtures.Prior 14 Days",
+              "nativeQueryRef": "Prior 14 Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Team Fixtures"
+                    }
+                  },
+                  "Property": "Points"
+                }
+              },
+              "queryRef": "Team Fixtures.Points",
+              "nativeQueryRef": "Points"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Match detail | rest days and preceding 14-day load'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

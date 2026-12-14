@@ -2,7 +2,7 @@
 
 **Decision:** Which fixtures should football operations review before finalising travel and recovery plans?
 
-This is an AI-assisted portfolio demo using fictional teams, dates and scores. The browser dashboard is a working reference implementation. The Power BI folder contains reusable Power Query and DAX source, not a hosted or Desktop-tested PBIX file.
+This is an AI-assisted portfolio demo using fictional teams, dates and scores. The browser dashboard is a working reference implementation. The Power BI folder contains an editable Power BI project with reusable Power Query and DAX source. It is not a hosted report or a tested PBIX.
 
 ![Chart of simulated short turnarounds by club](preview.svg)
 
@@ -26,7 +26,16 @@ node dashboard.test.js
 
 Open `index.html` in a browser. The generated data, HTML and JS are committed, so rebuilding isn't required to use it. [Raw fixtures](data/fixtures.csv) have one row per match. [The team-fixture mart](data/team_fixtures.csv) has two rows per match. [The SQL](analysis.sql) uses `LAG` for rest and counts dates in **[match date − 14, match date)**; it never uses future matches. Dates are calendar dates, so three days does **not** mean exactly 72 hours.
 
-## Rebuild the dashboard in Power BI Desktop
+## Open the native Power BI report
+
+1. Download the whole project directory or clone the repository; keep the report and semantic model folders beside one another.
+2. On Windows, open [FixtureLoad.pbip](power-bi/native/FixtureLoad.pbip) using a current Power BI Desktop release. If needed, enable the project and enhanced report format features in Desktop.
+3. Select **Home → Refresh** to load the embedded synthetic dataset. Nothing in the model connects to an external data source.
+4. Check the cards: **112 team-matches**, **24 short turnarounds**, **23.1%** short turnaround rate. Alder City + Home should show **7** matches. The report includes club and venue slicers, a bar chart and match details.
+
+The [report folder](power-bi/native/FixtureLoad.Report) and [model folder](power-bi/native/FixtureLoad.SemanticModel) were authored offline. Microsoft's report-authoring CLI returned zero errors or warnings; the metrics were verified against the SQL pipeline. Power BI Desktop's first open, refresh and rendered layout were not run. For Power BI project setup, see [Microsoft's project documentation](https://learn.microsoft.com/power-bi/developer/projects/projects-overview).
+
+## Optional: rebuild manually
 
 1. Open a new report, choose **Transform data**, and create a **Text** parameter named `TeamFixturesCsvPath` containing the full local path to `data/team_fixtures.csv`.
 2. Create a blank query, paste [the Power Query source](power-bi/query.pq) into Advanced Editor, and rename the query **Team Fixtures**. Apply changes.

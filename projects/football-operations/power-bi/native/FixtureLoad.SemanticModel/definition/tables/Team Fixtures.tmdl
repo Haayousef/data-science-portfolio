@@ -1,0 +1,197 @@
+table 'Team Fixtures'
+
+	column 'Fixture ID'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Fixture ID
+
+	column 'Match Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Match Date
+		formatString: dd MMM yyyy
+
+	column 'Club'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Club
+
+	column 'Opponent'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Opponent
+
+	column 'Venue'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Venue
+
+	column 'Goals For'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Goals For
+
+	column 'Goals Against'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Goals Against
+
+	column 'Previous Match'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Previous Match
+		formatString: dd MMM yyyy
+
+	column 'Rest Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Rest Days
+
+	column 'Prior 14 Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Prior 14 Days
+
+	column 'Points'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Points
+
+	measure 'Team Matches' = COUNTROWS('Team Fixtures')
+		formatString: 0
+
+	measure 'Short Turnarounds' = COALESCE(COUNTROWS(FILTER('Team Fixtures', NOT ISBLANK('Team Fixtures'[Rest Days]) && 'Team Fixtures'[Rest Days] <= 3)), 0)
+		formatString: 0
+
+	measure 'Short Turnaround Rate' = DIVIDE([Short Turnarounds], COUNTROWS(FILTER('Team Fixtures', NOT ISBLANK('Team Fixtures'[Rest Days]))))
+		formatString: 0.0%
+
+	measure 'Points per Match' = DIVIDE(SUM('Team Fixtures'[Points]), [Team Matches])
+		formatString: 0.00
+
+	partition 'Team Fixtures' = m
+		mode: import
+		source =
+			let
+				Data = Text.Combine({
+					"fixture_id,match_date,team,opponent,venue,goals_for,goals_against,prior_date,rest_days,prior_14,points",
+					"1,2025-08-16,Alder City,Vale Wanderers,Home,2,1,,,0,3",
+					"5,2025-08-24,Alder City,Harbour FC,Away,1,0,2025-08-16,8,1,3",
+					"9,2025-08-30,Alder City,Fen Albion,Home,2,1,2025-08-24,6,2,3",
+					"13,2025-09-04,Alder City,Elm Town,Away,1,2,2025-08-30,5,2,0",
+					"17,2025-09-06,Alder City,Dale Athletic,Home,2,1,2025-09-04,2,3,3",
+					"21,2025-09-14,Alder City,Cedar Rovers,Away,0,1,2025-09-06,8,2,0",
+					"25,2025-09-17,Alder City,Bramble United,Home,1,3,2025-09-14,3,3,0",
+					"29,2025-09-25,Alder City,Vale Wanderers,Away,0,4,2025-09-17,8,2,0",
+					"33,2025-10-01,Alder City,Harbour FC,Home,0,3,2025-09-25,6,2,0",
+					"37,2025-10-06,Alder City,Fen Albion,Away,3,2,2025-10-01,5,2,3",
+					"41,2025-10-08,Alder City,Elm Town,Home,0,0,2025-10-06,2,3,1",
+					"45,2025-10-16,Alder City,Dale Athletic,Away,0,3,2025-10-08,8,2,0",
+					"49,2025-10-18,Alder City,Cedar Rovers,Home,2,2,2025-10-16,2,3,1",
+					"53,2025-10-26,Alder City,Bramble United,Away,3,1,2025-10-18,8,2,3",
+					"2,2025-08-17,Bramble United,Harbour FC,Away,1,3,,,0,0",
+					"7,2025-08-24,Bramble United,Elm Town,Away,1,4,2025-08-17,7,1,0",
+					"12,2025-08-31,Bramble United,Cedar Rovers,Away,0,2,2025-08-24,7,2,0",
+					"16,2025-09-03,Bramble United,Vale Wanderers,Away,2,2,2025-08-31,3,2,1",
+					"19,2025-09-06,Bramble United,Fen Albion,Away,2,2,2025-09-03,3,3,1",
+					"22,2025-09-13,Bramble United,Dale Athletic,Away,1,0,2025-09-06,7,3,3",
+					"25,2025-09-17,Bramble United,Alder City,Away,3,1,2025-09-13,4,3,3",
+					"30,2025-09-24,Bramble United,Harbour FC,Home,1,4,2025-09-17,7,2,0",
+					"35,2025-10-01,Bramble United,Elm Town,Home,2,2,2025-09-24,7,2,1",
+					"40,2025-10-05,Bramble United,Cedar Rovers,Home,1,0,2025-10-01,4,2,3",
+					"44,2025-10-09,Bramble United,Vale Wanderers,Home,0,2,2025-10-05,4,2,0",
+					"47,2025-10-16,Bramble United,Fen Albion,Home,1,1,2025-10-09,7,2,1",
+					"50,2025-10-19,Bramble United,Dale Athletic,Home,2,1,2025-10-16,3,3,3",
+					"53,2025-10-26,Bramble United,Alder City,Home,1,3,2025-10-19,7,2,0",
+					"3,2025-08-16,Cedar Rovers,Fen Albion,Home,2,1,,,0,3",
+					"8,2025-08-23,Cedar Rovers,Dale Athletic,Home,2,1,2025-08-16,7,1,3",
+					"12,2025-08-31,Cedar Rovers,Bramble United,Home,2,0,2025-08-23,8,1,3",
+					"15,2025-09-04,Cedar Rovers,Harbour FC,Home,1,2,2025-08-31,4,2,0",
+					"18,2025-09-07,Cedar Rovers,Elm Town,Home,2,1,2025-09-04,3,2,3",
+					"21,2025-09-14,Cedar Rovers,Alder City,Home,1,0,2025-09-07,7,3,3",
+					"26,2025-09-18,Cedar Rovers,Vale Wanderers,Away,1,2,2025-09-14,4,3,0",
+					"31,2025-09-25,Cedar Rovers,Fen Albion,Away,3,0,2025-09-18,7,2,3",
+					"36,2025-10-02,Cedar Rovers,Dale Athletic,Away,0,1,2025-09-25,7,2,0",
+					"40,2025-10-05,Cedar Rovers,Bramble United,Away,0,1,2025-10-02,3,2,0",
+					"43,2025-10-08,Cedar Rovers,Harbour FC,Away,0,0,2025-10-05,3,3,1",
+					"46,2025-10-15,Cedar Rovers,Elm Town,Away,3,2,2025-10-08,7,3,3",
+					"49,2025-10-18,Cedar Rovers,Alder City,Away,2,2,2025-10-15,3,3,1",
+					"54,2025-10-25,Cedar Rovers,Vale Wanderers,Home,1,2,2025-10-18,7,2,0",
+					"4,2025-08-17,Dale Athletic,Elm Town,Away,4,1,,,0,3",
+					"8,2025-08-23,Dale Athletic,Cedar Rovers,Away,1,2,2025-08-17,6,1,0",
+					"11,2025-08-30,Dale Athletic,Vale Wanderers,Away,2,1,2025-08-23,7,2,3",
+					"14,2025-09-03,Dale Athletic,Fen Albion,Away,0,2,2025-08-30,4,2,0",
+					"17,2025-09-06,Dale Athletic,Alder City,Away,1,2,2025-09-03,3,3,0",
+					"22,2025-09-13,Dale Athletic,Bramble United,Home,0,1,2025-09-06,7,3,0",
+					"27,2025-09-17,Dale Athletic,Harbour FC,Home,3,2,2025-09-13,4,3,3",
+					"32,2025-09-24,Dale Athletic,Elm Town,Home,3,0,2025-09-17,7,2,3",
+					"36,2025-10-02,Dale Athletic,Cedar Rovers,Home,1,0,2025-09-24,8,1,3",
+					"39,2025-10-06,Dale Athletic,Vale Wanderers,Home,0,0,2025-10-02,4,2,1",
+					"42,2025-10-09,Dale Athletic,Fen Albion,Home,2,0,2025-10-06,3,2,3",
+					"45,2025-10-16,Dale Athletic,Alder City,Home,3,0,2025-10-09,7,3,3",
+					"50,2025-10-19,Dale Athletic,Bramble United,Away,1,2,2025-10-16,3,3,0",
+					"55,2025-10-26,Dale Athletic,Harbour FC,Away,1,1,2025-10-19,7,2,1",
+					"4,2025-08-17,Elm Town,Dale Athletic,Home,1,4,,,0,0",
+					"7,2025-08-24,Elm Town,Bramble United,Home,4,1,2025-08-17,7,1,3",
+					"10,2025-08-31,Elm Town,Harbour FC,Home,0,1,2025-08-24,7,2,0",
+					"13,2025-09-04,Elm Town,Alder City,Home,2,1,2025-08-31,4,2,3",
+					"18,2025-09-07,Elm Town,Cedar Rovers,Away,1,2,2025-09-04,3,3,0",
+					"23,2025-09-14,Elm Town,Vale Wanderers,Away,1,0,2025-09-07,7,3,3",
+					"28,2025-09-18,Elm Town,Fen Albion,Away,2,4,2025-09-14,4,3,0",
+					"32,2025-09-24,Elm Town,Dale Athletic,Away,0,3,2025-09-18,6,2,0",
+					"35,2025-10-01,Elm Town,Bramble United,Away,2,2,2025-09-24,7,2,1",
+					"38,2025-10-05,Elm Town,Harbour FC,Away,1,4,2025-10-01,4,2,0",
+					"41,2025-10-08,Elm Town,Alder City,Away,0,0,2025-10-05,3,3,1",
+					"46,2025-10-15,Elm Town,Cedar Rovers,Home,2,3,2025-10-08,7,3,0",
+					"51,2025-10-18,Elm Town,Vale Wanderers,Home,2,2,2025-10-15,3,3,1",
+					"56,2025-10-25,Elm Town,Fen Albion,Home,2,3,2025-10-18,7,2,0",
+					"3,2025-08-16,Fen Albion,Cedar Rovers,Away,1,2,,,0,0",
+					"6,2025-08-23,Fen Albion,Vale Wanderers,Away,1,1,2025-08-16,7,1,1",
+					"9,2025-08-30,Fen Albion,Alder City,Away,1,2,2025-08-23,7,2,0",
+					"14,2025-09-03,Fen Albion,Dale Athletic,Home,2,0,2025-08-30,4,2,3",
+					"19,2025-09-06,Fen Albion,Bramble United,Home,2,2,2025-09-03,3,3,1",
+					"24,2025-09-13,Fen Albion,Harbour FC,Home,1,2,2025-09-06,7,3,0",
+					"28,2025-09-18,Fen Albion,Elm Town,Home,4,2,2025-09-13,5,2,3",
+					"31,2025-09-25,Fen Albion,Cedar Rovers,Home,0,3,2025-09-18,7,2,0",
+					"34,2025-10-02,Fen Albion,Vale Wanderers,Home,4,3,2025-09-25,7,2,3",
+					"37,2025-10-06,Fen Albion,Alder City,Home,2,3,2025-10-02,4,2,0",
+					"42,2025-10-09,Fen Albion,Dale Athletic,Away,0,2,2025-10-06,3,3,0",
+					"47,2025-10-16,Fen Albion,Bramble United,Away,1,1,2025-10-09,7,3,1",
+					"52,2025-10-19,Fen Albion,Harbour FC,Away,1,0,2025-10-16,3,3,3",
+					"56,2025-10-25,Fen Albion,Elm Town,Away,3,2,2025-10-19,6,2,3",
+					"2,2025-08-17,Harbour FC,Bramble United,Home,3,1,,,0,3",
+					"5,2025-08-24,Harbour FC,Alder City,Home,0,1,2025-08-17,7,1,0",
+					"10,2025-08-31,Harbour FC,Elm Town,Away,1,0,2025-08-24,7,2,3",
+					"15,2025-09-04,Harbour FC,Cedar Rovers,Away,2,1,2025-08-31,4,2,3",
+					"20,2025-09-07,Harbour FC,Vale Wanderers,Away,3,0,2025-09-04,3,3,3",
+					"24,2025-09-13,Harbour FC,Fen Albion,Away,2,1,2025-09-07,6,3,3",
+					"27,2025-09-17,Harbour FC,Dale Athletic,Away,2,3,2025-09-13,4,3,0",
+					"30,2025-09-24,Harbour FC,Bramble United,Away,4,1,2025-09-17,7,2,3",
+					"33,2025-10-01,Harbour FC,Alder City,Away,3,0,2025-09-24,7,2,3",
+					"38,2025-10-05,Harbour FC,Elm Town,Home,4,1,2025-10-01,4,2,3",
+					"43,2025-10-08,Harbour FC,Cedar Rovers,Home,0,0,2025-10-05,3,3,1",
+					"48,2025-10-15,Harbour FC,Vale Wanderers,Home,3,2,2025-10-08,7,3,3",
+					"52,2025-10-19,Harbour FC,Fen Albion,Home,0,1,2025-10-15,4,3,0",
+					"55,2025-10-26,Harbour FC,Dale Athletic,Home,1,1,2025-10-19,7,2,1",
+					"1,2025-08-16,Vale Wanderers,Alder City,Away,1,2,,,0,0",
+					"6,2025-08-23,Vale Wanderers,Fen Albion,Home,1,1,2025-08-16,7,1,1",
+					"11,2025-08-30,Vale Wanderers,Dale Athletic,Home,1,2,2025-08-23,7,2,0",
+					"16,2025-09-03,Vale Wanderers,Bramble United,Home,2,2,2025-08-30,4,2,1",
+					"20,2025-09-07,Vale Wanderers,Harbour FC,Home,0,3,2025-09-03,4,2,0",
+					"23,2025-09-14,Vale Wanderers,Elm Town,Home,0,1,2025-09-07,7,2,0",
+					"26,2025-09-18,Vale Wanderers,Cedar Rovers,Home,2,1,2025-09-14,4,2,3",
+					"29,2025-09-25,Vale Wanderers,Alder City,Home,4,0,2025-09-18,7,2,3",
+					"34,2025-10-02,Vale Wanderers,Fen Albion,Away,3,4,2025-09-25,7,2,0",
+					"39,2025-10-06,Vale Wanderers,Dale Athletic,Away,0,0,2025-10-02,4,2,1",
+					"44,2025-10-09,Vale Wanderers,Bramble United,Away,2,0,2025-10-06,3,3,3",
+					"48,2025-10-15,Vale Wanderers,Harbour FC,Away,2,3,2025-10-09,6,3,0",
+					"51,2025-10-18,Vale Wanderers,Elm Town,Away,2,2,2025-10-15,3,3,1",
+					"54,2025-10-25,Vale Wanderers,Cedar Rovers,Away,2,1,2025-10-18,7,2,3"
+				}, "#(lf)"),
+				Raw = Csv.Document(Text.ToBinary(Data), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				BlankToNull = Table.ReplaceValue(Headers,"",null,Replacer.ReplaceValue,{"prior_date","rest_days"}),
+				Renamed = Table.RenameColumns(BlankToNull, {{"fixture_id","Fixture ID"},{"match_date","Match Date"},{"team","Club"},{"opponent","Opponent"},{"venue","Venue"},{"goals_for","Goals For"},{"goals_against","Goals Against"},{"prior_date","Previous Match"},{"rest_days","Rest Days"},{"prior_14","Prior 14 Days"},{"points","Points"}}),
+				Typed = Table.TransformColumnTypes(Renamed, {{"Fixture ID",Int64.Type},{"Match Date",type date},{"Club",type text},{"Opponent",type text},{"Venue",type text},{"Goals For",Int64.Type},{"Goals Against",Int64.Type},{"Previous Match",type date},{"Rest Days",Int64.Type},{"Prior 14 Days",Int64.Type},{"Points",Int64.Type}}, "en-GB")
+			in
+				Typed

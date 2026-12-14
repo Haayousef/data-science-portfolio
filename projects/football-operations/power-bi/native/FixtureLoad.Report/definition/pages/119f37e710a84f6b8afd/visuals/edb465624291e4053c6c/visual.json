@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "edb465624291e4053c6c",
+  "position": {
+    "x": 24,
+    "y": 666,
+    "width": 1232,
+    "height": 44,
+    "z": 700,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Opening fixtures have no known rest interval. Simulated scores do not measure the impact of fatigue.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#43576A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

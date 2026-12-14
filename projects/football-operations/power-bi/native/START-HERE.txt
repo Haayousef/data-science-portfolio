@@ -1,0 +1,19 @@
+Football Fixture Load | Hassan Yousef
+====================================
+1. Extract the entire ZIP to a short path on Windows, such as C:\Reports\FixtureLoad.
+2. Open FixtureLoad.pbip in a current version of Power BI Desktop. If prompted,
+   enable the Power BI project / enhanced report format features and restart Desktop.
+3. Select Home > Refresh. The local semantic model embeds the fictional fixture
+   data, so no data source path, login, or live service is required by the model.
+4. With both slicers cleared, verify: 112 team-matches, 24 short turnarounds,
+   and a 23.1% short-turnaround rate. Selecting Alder City and Home shows 7 matches.
+5. Save As .pbix from Desktop if you want a single binary report file.
+
+Validation: Microsoft's report-authoring CLI passed with zero errors or warnings.
+The model data and expected metrics were cross-checked against the reproducible
+SQL pipeline. A Windows Power BI Desktop session was not available, so first
+open, in-app refresh, visual rendering and PBIX export have not been verified.
+This is synthetic portfolio data. Do not present it as club data or paid work.
+
+The report scaffold and base theme were generated with Microsoft's
+Power BI report authoring CLI. See the accompanying LICENSE and NOTICE.

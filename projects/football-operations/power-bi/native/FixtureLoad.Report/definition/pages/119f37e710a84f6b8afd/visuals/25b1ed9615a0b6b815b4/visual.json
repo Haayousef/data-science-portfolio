@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "25b1ed9615a0b6b815b4",
+  "position": {
+    "x": 24,
+    "y": 14,
+    "width": 1200,
+    "height": 72,
+    "z": 100,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Football Fixture Load",
+                    "textStyle": {
+                      "fontSize": "26pt",
+                      "color": "#087568",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "OPERATIONS ANALYTICS  /  SYNTHETIC LEAGUE  /  HASSAN YOUSEF",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#43576A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
